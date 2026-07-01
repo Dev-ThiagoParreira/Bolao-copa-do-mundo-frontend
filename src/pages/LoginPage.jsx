@@ -46,7 +46,12 @@ export default function LoginPage() {
             />
           </div>
           <div className="mb-3">
-            <label className="form-label">Senha</label>
+            <div className="d-flex justify-content-between align-items-center">
+              <label className="form-label mb-0">Senha</label>
+              <Link to="/esqueci-senha" className="small">
+                Esqueci minha senha
+              </Link>
+            </div>
             <input
               type="password"
               className="form-control"

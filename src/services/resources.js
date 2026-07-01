@@ -4,6 +4,9 @@ export const authService = {
   login: (payload) => api.post('/auth/login', payload),
   register: (payload) => api.post('/auth/register', payload),
   me: () => api.get('/auth/me'),
+  alterarSenha: (payload) => api.patch('/auth/alterar-senha', payload),
+  esqueciSenha: (payload) => api.post('/auth/esqueci-senha', payload),
+  redefinirSenha: (payload) => api.post('/auth/redefinir-senha', payload),
 };
 
 export const campanhaService = {
@@ -13,6 +16,7 @@ export const campanhaService = {
   update: (id, payload) => api.put(`/campanhas/${id}`, payload),
   definirResultado: (id, opcaoId) => api.patch(`/campanhas/${id}/resultado-final`, { opcaoId }),
   listOpcoes: (campanhaId) => api.get(`/campanhas/${campanhaId}/opcoes`),
+  ganhadores: (id) => api.get(`/campanhas/${id}/ganhadores`),
 };
 
 export const opcaoService = {

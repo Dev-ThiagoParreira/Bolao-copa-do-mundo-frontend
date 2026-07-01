@@ -3,10 +3,15 @@ import Layout from '../components/Layout.jsx';
 import { ProtectedRoute, PublicRoute } from './ProtectedRoute.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
+import EsqueciSenhaPage from '../pages/EsqueciSenhaPage.jsx';
+import RedefinirSenhaPage from '../pages/RedefinirSenhaPage.jsx';
 import DashboardPage from '../pages/DashboardPage.jsx';
 import CampanhasPage from '../pages/CampanhasPage.jsx';
 import ApostasPage from '../pages/ApostasPage.jsx';
 import PerfilPage from '../pages/PerfilPage.jsx';
+import GruposPage from '../pages/GruposPage.jsx';
+import ChavePage from '../pages/ChavePage.jsx';
+import GanhadoresPage from '../pages/GanhadoresPage.jsx';
 import AdminCampanhasPage from '../pages/AdminCampanhasPage.jsx';
 import AdminUsuariosPage from '../pages/AdminUsuariosPage.jsx';
 
@@ -18,13 +23,18 @@ export default function AppRoutes() {
       <Route element={<PublicRoute />}>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/esqueci-senha" element={<EsqueciSenhaPage />} />
+        <Route path="/redefinir-senha" element={<RedefinirSenhaPage />} />
       </Route>
 
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/grupos" element={<GruposPage />} />
+          <Route path="/chave" element={<ChavePage />} />
           <Route path="/campanhas" element={<CampanhasPage />} />
           <Route path="/apostas" element={<ApostasPage />} />
+          <Route path="/ganhadores" element={<GanhadoresPage />} />
           <Route path="/perfil" element={<PerfilPage />} />
         </Route>
       </Route>

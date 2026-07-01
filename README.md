@@ -1,15 +1,15 @@
 # Bolão Copa — Front-end
 
-Interface web do sistema de bolão da Copa do Mundo.
+Interface web do sistema de bolão da Copa do Mundo 2026.
 
-**Repositório:** `https://github.com/Dev-ThiagoParreira/Bolao-copa-do-mundo-frontend`
+**Repositório:** https://github.com/Dev-ThiagoParreira/Bolao-copa-do-mundo-frontend
 
-**Back-end (repositório separado):** `https://github.com/Dev-ThiagoParreira/Bolao-copa-do-mundo-backend`
+**Back-end (repositório separado):** https://github.com/Dev-ThiagoParreira/Bolao-copa-do-mundo-backend
 
 ## Tecnologias
 
 - React 19 + Vite
-- React Router
+- React Router 7
 - Axios
 - Bootstrap 5
 
@@ -18,11 +18,12 @@ Interface web do sistema de bolão da Copa do Mundo.
 ```
 src/
 ├── components/      # Layout, ComprovanteViewer
-├── context/       # Auth, notificações
-├── pages/           # Login, Campanhas, Apostas, Admin
+├── context/         # AuthContext, NotificationContext
+├── data/            # gruposCopa.js (classificação estática)
+├── pages/           # Login, Grupos, Chave, Campanhas, Ganhadores, etc.
 ├── routes/          # Rotas públicas e protegidas
-├── services/        # Chamadas à API
-└── utils/           # Helpers de jogo, pagamento, imagem
+├── services/        # api.js, resources.js
+└── utils/           # campanhaJogo, imageBase64, pagamento
 ```
 
 ## Como executar
@@ -30,56 +31,59 @@ src/
 ### Pré-requisitos
 
 - Node.js 20+
-- API back-end rodando em `http://localhost:3333`
-
-### 1. Instalar dependências
+- API rodando em `http://localhost:3333`
 
 ```bash
 npm install
-```
-
-### 2. Configurar ambiente
-
-```bash
 cp .env.example .env
+npm run dev
 ```
 
-Conteúdo padrão:
+Acesse: http://localhost:5173
+
+### `.env`
 
 ```env
 VITE_API_URL=http://localhost:3333/api
 ```
 
-### 3. Rodar aplicação
-
-```bash
-npm run dev
-```
-
-Acesse: `http://localhost:5173`
-
-## Integração com a API
-
-O front consome a API via `VITE_API_URL`. Em desenvolvimento, o Vite também pode usar proxy para `/api` (ver `vite.config.js`).
-
-Certifique-se de que o back-end está com `FRONTEND_URL=http://localhost:5173` no `.env` para o CORS funcionar.
+O back-end deve ter `FRONTEND_URL=http://localhost:5173` para o CORS.
 
 ## Usuários demo
 
 | Perfil | E-mail | Senha |
 |--------|--------|-------|
 | Admin | admin@bolao.com | admin123 |
-| Usuário | joao@bolao.com | usuario123 |
+| Usuários | joao@, maria@, pedro@, ana@bolao.com | usuario123 |
+
+## Telas e rotas
+
+| Rota | Acesso | Descrição |
+|------|--------|-----------|
+| `/login` | Público | Login |
+| `/register` | Público | Cadastro |
+| `/esqueci-senha` | Público | Solicitar redefinição de senha |
+| `/redefinir-senha` | Público | Nova senha com token |
+| `/dashboard` | Logado | Resumo |
+| `/grupos` | Logado | Classificação dos 12 grupos (A–L) |
+| `/chave` | Logado | Mata-mata com placares e status |
+| `/campanhas` | Logado | Apostar em jogos abertos |
+| `/apostas` | Logado | Minhas apostas / validar (admin) |
+| `/ganhadores` | Logado | Quem acertou cada confronto apurado |
+| `/perfil` | Logado | Dados pessoais e alterar senha |
+| `/admin/campanhas` | Admin | Cadastrar jogos |
+| `/admin/usuarios` | Admin | Gerenciar usuários |
 
 ## Funcionalidades
 
-- Login, cadastro e logout
-- Rotas protegidas por JWT
-- Criação de jogos (admin) com opções vitória/empate/derrota
-- Apostas com upload de comprovante PIX (base64)
-- Validação manual de apostas pelo admin
-- Perfil do usuário
-- Mensagens de sucesso e erro
+- Autenticação JWT com persistência em `localStorage`
+- Rotas protegidas (`ProtectedRoute`) e rotas só admin (`adminOnly`)
+- Interceptor Axios injeta `Bearer` automaticamente
+- Upload de comprovante PIX com compressão de imagem (canvas)
+- Grupos da Copa (dados estáticos em `data/gruposCopa.js`)
+- Chave do mata-mata integrada à API (placar, observação, status)
+- Ganhadores por campanha apurada
+- Alterar senha no perfil; fluxo esqueci senha com link demo em desenvolvimento
 
 ## Scripts
 

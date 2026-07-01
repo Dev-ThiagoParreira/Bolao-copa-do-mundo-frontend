@@ -24,11 +24,20 @@ export default function Layout() {
             <NavLink className="nav-link" to="/dashboard">
               Dashboard
             </NavLink>
+            <NavLink className="nav-link" to="/grupos">
+              Grupos
+            </NavLink>
+            <NavLink className="nav-link" to="/chave">
+              Chave
+            </NavLink>
             <NavLink className="nav-link" to="/campanhas">
               Campanhas
             </NavLink>
             <NavLink className="nav-link" to="/apostas">
               {isAdmin ? 'Validar apostas' : 'Apostas'}
+            </NavLink>
+            <NavLink className="nav-link" to="/ganhadores">
+              Ganhadores
             </NavLink>
             <NavLink className="nav-link" to="/perfil">
               Perfil

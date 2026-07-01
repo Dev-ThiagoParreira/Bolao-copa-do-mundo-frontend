@@ -13,6 +13,12 @@ export default function PerfilPage() {
     telefone: '',
     cpf: '',
   });
+  const [senhaForm, setSenhaForm] = useState({
+    senhaAtual: '',
+    novaSenha: '',
+    confirmarSenha: '',
+  });
+  const [salvandoSenha, setSalvandoSenha] = useState(false);
 
   useEffect(() => {
     async function loadProfile() {
@@ -49,8 +55,32 @@ export default function PerfilPage() {
     }
   };
 
+  const handleAlterarSenha = async (event) => {
+    event.preventDefault();
+
+    if (senhaForm.novaSenha !== senhaForm.confirmarSenha) {
+      showError('As senhas não coincidem');
+      return;
+    }
+
+    setSalvandoSenha(true);
+
+    try {
+      const { data } = await authService.alterarSenha({
+        senhaAtual: senhaForm.senhaAtual,
+        novaSenha: senhaForm.novaSenha,
+      });
+      showSuccess(data.message);
+      setSenhaForm({ senhaAtual: '', novaSenha: '', confirmarSenha: '' });
+    } catch (error) {
+      showError(getErrorMessage(error));
+    } finally {
+      setSalvandoSenha(false);
+    }
+  };
+
   return (
-    <div className="row justify-content-center">
+    <div className="row justify-content-center g-4">
       <div className="col-lg-6">
         <div className="card card-shadow p-4">
           <h2>Perfil do usuário</h2>
@@ -80,6 +110,51 @@ export default function PerfilPage() {
             </div>
             <button type="submit" className="btn btn-primary">
               Salvar perfil
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div className="col-lg-6">
+        <div className="card card-shadow p-4">
+          <h2>Alterar senha</h2>
+          <p className="text-muted">Informe a senha atual e defina uma nova senha com no mínimo 6 caracteres.</p>
+
+          <form onSubmit={handleAlterarSenha}>
+            <div className="mb-3">
+              <label className="form-label">Senha atual</label>
+              <input
+                type="password"
+                className="form-control"
+                value={senhaForm.senhaAtual}
+                onChange={(e) => setSenhaForm({ ...senhaForm, senhaAtual: e.target.value })}
+                required
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Nova senha</label>
+              <input
+                type="password"
+                className="form-control"
+                value={senhaForm.novaSenha}
+                onChange={(e) => setSenhaForm({ ...senhaForm, novaSenha: e.target.value })}
+                minLength={6}
+                required
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Confirmar nova senha</label>
+              <input
+                type="password"
+                className="form-control"
+                value={senhaForm.confirmarSenha}
+                onChange={(e) => setSenhaForm({ ...senhaForm, confirmarSenha: e.target.value })}
+                minLength={6}
+                required
+              />
+            </div>
+            <button type="submit" className="btn btn-outline-primary" disabled={salvandoSenha}>
+              {salvandoSenha ? 'Salvando...' : 'Alterar senha'}
             </button>
           </form>
         </div>
